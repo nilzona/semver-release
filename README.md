@@ -17,7 +17,7 @@ pnpx @nilzona/semver-release major
 pnpx @nilzona/semver-release --monorepo --ci --dry-run
 
 # monorepo: release only selected packages
-pnpx @nilzona/semver-release --monorepo --packages semver-release,frontend-tools
+pnpx @nilzona/semver-release --monorepo --packages pkg-a,pkg-b
 
 # monorepo: force different release increments per package
 pnpx @nilzona/semver-release --monorepo --ci --packages name-a:minor,name-b:patch
@@ -282,15 +282,15 @@ range points at the new version — the same propagation `changesets` performs.
   time. Pinned `workspace:` ranges and plain semver ranges are rewritten in
   place, preserving any operator.
 
-For example, if `frontend-utility` bumps and `frontend-tools` depends on it via
-`workspace:^`, `frontend-tools` is re-released with a patch so its published
-`^x.y.z` reflects the new `frontend-utility`:
+For example, if `pkg-b` bumps and `pkg-a` depends on it via
+`workspace:^`, `pkg-a` is re-released with a patch so its published
+`^x.y.z` reflects the new `pkg-b`:
 
 ```text
   Package            Current   Bump         Next
   ─────────────────  ────────  ───────────  ────────
-  frontend-utility   1.0.0     minor        1.1.0
-  frontend-tools     5.2.0     patch (dep)  5.2.1
+  pkg-b              1.0.0     minor        1.1.0
+  pkg-a              5.2.0     patch (dep)  5.2.1
 ```
 
 ### Single release commit
@@ -311,7 +311,7 @@ Running without `--ci` shows an interactive summary table:
 
   #  Package            Current   Bump    Next
   ─  ─────────────────  ────────  ──────  ────────
-  1  frontend-tools     1.5.0     minor   1.6.0
+  1  pkg-a     1.5.0     minor   1.6.0
   2  semver-release     0.2.0     patch   0.2.1
 
 Confirm releases? [Y/n/edit]:
@@ -329,12 +329,12 @@ $ semver-release --ci --dry-run
 
   Package            Current   Bump    Next
   ─────────────────  ────────  ──────  ────────
-  frontend-tools     1.5.0     minor   1.6.0
+  pkg-a     1.5.0     minor   1.6.0
   semver-release     0.2.0     patch   0.2.1
 
 🧪 [dry-run] Would create commit: chore(release): release 2 package(s)
 🧪 [dry-run] Would create tags:
-  - frontend-tools@1.6.0
+  - pkg-a@1.6.0
   - semver-release@0.2.1
 🧪 [dry-run] Would atomically push origin/main and all package tags.
 ```

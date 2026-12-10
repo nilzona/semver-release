@@ -1,8 +1,8 @@
 {
   "name": "@nilzona/semver-release",
-  "version": "0.1.0",
+  "version": "0.0.1",
   "description": "Zero-dependency semantic version release utility",
-  "license": "UNLICENSED",
+  "license": "ISC",
   "repository": "git@github.com:nilzona/semver-release.git",
   "bin": {
     "semver-release": "./bin/semver-release.js"
