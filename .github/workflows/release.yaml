@@ -33,4 +33,4 @@ jobs:
           jq --arg version "$VERSION" '.version = $version' package.json > temp.json && mv temp.json package.json
           cat package.json
           # Publish npm package (--access public required for scoped packages)
-          npm publish
+          npm publish --access public
