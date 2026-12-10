@@ -1,0 +1,41 @@
+{
+  "name": "@nilzona/semver-release",
+  "version": "0.1.0",
+  "description": "Zero-dependency semantic version release utility",
+  "license": "UNLICENSED",
+  "repository": "git@github.com:nilzona/semver-release.git",
+  "bin": {
+    "semver-release": "./bin/semver-release.js"
+  },
+  "files": [
+    "bin",
+    "index.js",
+    "lib",
+    "README.md"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./index.js"
+  },
+  "publishConfig": {
+    "access": "restricted",
+    "registry": "https://npm.pkg.github.com"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "format:check": "oxfmt --check",
+    "format:write": "oxfmt",
+    "lint": "oxlint"
+  },
+  "devDependencies": {
+    "@qlik/oxfmt-config": "^0.2.9",
+    "@qlik/oxlint-config": "^0.8.10",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "oxlint-tsgolint": "^7.0.2009",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}
