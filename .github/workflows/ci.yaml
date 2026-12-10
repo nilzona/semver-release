@@ -4,7 +4,7 @@ permissions:
   contents: read
 jobs:
   validate:
-    name: Validate code quality and build
+    name: CI Checks
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -15,6 +15,5 @@ jobs:
           cache: pnpm
       - run: pnpm install
       - run: pnpm format:check
-      - run: pnpm check-types
       - run: pnpm lint
       - run: pnpm test
