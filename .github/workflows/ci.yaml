@@ -3,14 +3,7 @@ on: push
 permissions:
   contents: read
 jobs:
-  skip-check:
-    name: Skip checks for release commits
-    if: ${{ !startsWith(github.event.head_commit.message, 'chore(release):') }}
-    runs-on: ubuntu-latest
-    steps:
-      - run: echo "run only on non-release commits"
   validate:
-    needs: skip-check
     name: Validate code quality and build
     runs-on: ubuntu-latest
     steps:
